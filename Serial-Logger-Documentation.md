@@ -19,6 +19,15 @@ Parse the packets being sent from the Arduino to the Jetson into human readable 
 
 # Software Architecture:
 File location: `/ti_comm/src/test/amp_serial_jetson_SERIAL_test.cpp`
-In `amp_serial_jetson_build_packet()` function
-Use fprintf
 
+In `amp_serial_jetson_build_packet()` function
+
+Using CPP's iostream, write the hexadecimal value of the packet contents to a text file line by line. 
+
+Example Packet Output (Enable Case): `02F0A203`
+
+Example Parse: "Enabled"
+
+Example Packet Output (Control [Brake] Case): `02F1E24CA203`
+
+Example Parse: "Breaking with value 226 | CRC: [TODO: detail CRC math here]"
