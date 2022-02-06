@@ -1,3 +1,3 @@
-Welcome to the AMP_ASSv1 wiki!
+AMP Autonomous Software System v1 Wiki
 
-This wiki is comprised of design documents related to the first iteration of the AMP Autonomous Software Stack (ASSv1).
+This wiki is comprised of design documents related to the first iteration of the AMP Autonomous Software Stack.
