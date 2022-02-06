@@ -11,11 +11,11 @@ Parse the packets being sent from the Arduino to the Jetson into human readable 
 - Look at past packets to see if the cart is changing speed
 
 # Structure of a Serial Packet:
-**Enable Case: (4 bytes):** START_BYTE , ID_ENABLE , serial_crc , STOP_BYTE
+**Enable Case: (4 bytes):** ```START_BYTE , ID_ENABLE , serial_crc , STOP_BYTE```
 
-**Disable Case: (4 bytes):** START_BYTE , ID_KILL , serial_crc , STOP_BYTE
+**Disable Case: (4 bytes):** ```START_BYTE , ID_KILL , serial_crc , STOP_BYTE```
 
-**Control Case: (6 bytes):** START_BYTE , ID_CONTROL , data_len_buf , (BRAKE or THROTTLE or STEERING)_buf , serial_crc , STOP_BYTE
+**Control Case: (6 bytes):** ```START_BYTE , ID_CONTROL , data_len_buf , (BRAKE or THROTTLE or STEERING)_buf , serial_crc , STOP_BYTE```
 
 # Software Architecture:
 File location: `/ti_comm/src/test/amp_serial_jetson_SERIAL_test.cpp`
