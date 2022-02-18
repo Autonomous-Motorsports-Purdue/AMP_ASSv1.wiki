@@ -15,7 +15,9 @@ Parse the packets being sent from the Arduino to the Jetson into human readable 
 
 **Disable Case: (4 bytes):** ```START_BYTE , ID_KILL , serial_crc , STOP_BYTE```
 
-**Control Case: (6 bytes):** ```START_BYTE , ID_CONTROL , data_len_buf , (BRAKE or THROTTLE or STEERING)_buf , serial_crc , STOP_BYTE```
+**Control Case: (6 bytes):** ```START_BYTE , ID_CONTROL , data_len_buf , DATA_buf , serial_crc , STOP_BYTE```
+
+What DATA_buf is sending is based on data_len_buf 's size. Their state machine makes it so that we can send packets with either steering data; steering and throttle data; or steering throttle and braking data.
 
 # Software Architecture:
 File location: `/ti_comm/src/test/amp_serial_jetson_SERIAL_test.cpp`
